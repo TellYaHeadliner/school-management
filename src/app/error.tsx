@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
-
 import { routes } from "@/config/routes";
 
-import { Button } from "@/ui";
+import { AppButton as Button } from "@/ui";
 
 export default function Error({
   error,
@@ -26,8 +24,8 @@ export default function Error({
       </p>
       <div className="flex gap-4">
         <Button onClick={() => reset()}>Try again</Button>
-        <Button asChild variant="outline">
-          <Link href={routes.home}>Go to home</Link>
+        <Button href={routes.home} variant="outline">
+          Go to home
         </Button>
       </div>
     </div>

@@ -9,19 +9,17 @@ import { toast } from "sonner";
 import { AppError, toAppError } from "@/lib/app-error";
 
 import {
-  Button,
+  AppButton as Button,
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
   Form,
-  FormControl,
+  FormInputControl as FormControl,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
-  Input
+  NativeInput as Input
 } from "@/ui";
 import { useCreateUser } from "@/features/dashboard/hooks/use-create-user";
 import {
@@ -126,11 +124,12 @@ export function CreateUserForm({ onCancel, onCreated }: CreateUserFormProps) {
   });
 
   return (
-    <Card className="border-border/80 shadow-sm">
-      <CardHeader className="space-y-2">
-        <CardTitle className="text-xl">Create User</CardTitle>
-        <CardDescription>Add a new user account to the dashboard directory.</CardDescription>
-      </CardHeader>
+    <Card variant="outlined" className="border-border/80 shadow-sm">
+      <CardHeader
+        title="Create User"
+        subheader="Add a new user account to the dashboard directory."
+        slotProps={{ title: { component: "h2", className: "text-xl font-semibold" } }}
+      />
       <CardContent>
         <Form {...form}>
           <form onSubmit={onSubmit} className="space-y-5">

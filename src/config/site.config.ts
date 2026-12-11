@@ -7,7 +7,7 @@ export const siteConfig: SiteConfig = {
   description: "Production-ready Next.js 16+ starter built with Tailwind CSS 4 and TypeScript.",
   url: env.NEXT_PUBLIC_SITE_URL,
   author: "Omer Gulcicek",
-  locale: "en-US",
+  locale: "vi-VN",
   themeColor: "#ffffff",
   keywords: ["nextjs", "typescript", "tailwindcss", "boilerplate", "starter"],
   social: {

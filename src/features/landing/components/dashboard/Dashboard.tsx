@@ -1,13 +1,11 @@
 "use client";
 
-import Link from "next/link";
-
 import { GitBranch, LayoutDashboard, Rocket } from "lucide-react";
 import { Balancer } from "react-wrap-balancer";
 
 import { routes } from "@/config/routes";
 
-import { Button } from "@/ui";
+import { AppButton as Button } from "@/ui";
 import { StackList } from "@/features/landing";
 import { stackData } from "@/features/landing/data/stack-data";
 
@@ -35,31 +33,29 @@ export function Dashboard() {
       <StackList data={stackData} />
 
       <div className="flex items-center justify-center gap-4">
-        <Button variant="default" size="sm" asChild>
-          <Link href={routes.dashboard.me}>
-            <LayoutDashboard className="mr-2 h-4 w-4" aria-hidden="true" />
-            Go to Dashboard
-          </Link>
+        <Button href={routes.dashboard.me} variant="default" size="sm">
+          <LayoutDashboard className="mr-2 h-4 w-4" aria-hidden="true" />
+          Go to Dashboard
         </Button>
-        <Button variant="outline" size="sm" asChild>
-          <Link
-            href="https://vercel.com/new/clone?repository-url=https://github.com/zennomi/nextjs-starter"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Rocket className="h-4 w-4" aria-hidden="true" />
-            Deploy to Vercel
-          </Link>
+        <Button
+          href="https://vercel.com/new/clone?repository-url=https://github.com/zennomi/nextjs-starter"
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="outline"
+          size="sm"
+        >
+          <Rocket className="h-4 w-4" aria-hidden="true" />
+          Deploy to Vercel
         </Button>
-        <Button variant="outline" size="sm" asChild>
-          <Link
-            href="https://github.com/zennomi/nextjs-starter/generate"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <GitBranch className="h-4 w-4" aria-hidden="true" />
-            Use Template
-          </Link>
+        <Button
+          href="https://github.com/zennomi/nextjs-starter/generate"
+          target="_blank"
+          rel="noopener noreferrer"
+          variant="outline"
+          size="sm"
+        >
+          <GitBranch className="h-4 w-4" aria-hidden="true" />
+          Use Template
         </Button>
       </div>
     </section>

@@ -1,45 +1,45 @@
 import {
-  ReactHookFormIcon,
-  ReactIcon,
-  ShadcnIcon,
-  TailwindCSSIcon,
-  TanStackIcon,
-  TypeScriptIcon,
-  ZodIcon,
-  ZustandIcon
-} from "@/components/icons";
+  Atom,
+  ClipboardList,
+  Code2,
+  Database,
+  Layers3,
+  ShieldCheck,
+  Waves,
+  Workflow
+} from "lucide-react";
 
 export const stackData = [
   {
-    icon: ReactIcon,
+    icon: Atom,
     text: "React"
   },
   {
-    icon: TypeScriptIcon,
+    icon: Code2,
     text: "TypeScript"
   },
   {
-    icon: TailwindCSSIcon,
+    icon: Waves,
     text: "Tailwind CSS"
   },
   {
-    icon: ZustandIcon,
+    icon: Workflow,
     text: "Zustand"
   },
   {
-    icon: TanStackIcon,
+    icon: Database,
     text: "TanStack Query"
   },
   {
-    icon: ShadcnIcon,
-    text: "shadcn/ui"
+    icon: Layers3,
+    text: "Material UI"
   },
   {
-    icon: ReactHookFormIcon,
+    icon: ClipboardList,
     text: "React Hook Form"
   },
   {
-    icon: ZodIcon,
+    icon: ShieldCheck,
     text: "Zod"
   }
 ];

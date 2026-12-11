@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
 import { seoConfig } from "@/config/seo.config";
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen w-full flex-col antialiased`}
       >
+        <InitColorSchemeScript attribute="class" defaultMode="light" modeStorageKey="theme" />
         <Providers>
           {children}
           <Toaster richColors />

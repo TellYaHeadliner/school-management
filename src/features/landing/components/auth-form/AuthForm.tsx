@@ -5,14 +5,14 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
 import {
-  Button,
+  AppButton as Button,
   Form,
-  FormControl,
+  FormInputControl as FormControl,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
-  Input
+  NativeInput as Input
 } from "@/ui";
 import { createAuthSchema, type AuthFormValues } from "@/features/landing/schemas/auth.schema";
 

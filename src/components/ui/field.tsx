@@ -1,16 +1,17 @@
 "use client";
 
-import { useMemo } from "react";
-
+import Box from "@mui/material/Box";
 import { cva, type VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
 
-import { Label, Separator } from "@/ui";
+import { NativeLabel } from "./label";
+import { Divider } from "./separator";
 
 function FieldSet({ className, ...props }: React.ComponentProps<"fieldset">) {
   return (
-    <fieldset
+    <Box
+      component="fieldset"
       data-slot="field-set"
       className={cn(
         "flex flex-col gap-6",
@@ -28,7 +29,8 @@ function FieldLegend({
   ...props
 }: React.ComponentProps<"legend"> & { variant?: "legend" | "label" }) {
   return (
-    <legend
+    <Box
+      component="legend"
       data-slot="field-legend"
       data-variant={variant}
       className={cn(
@@ -42,9 +44,9 @@ function FieldLegend({
   );
 }
 
-function FieldGroup({ className, ...props }: React.ComponentProps<"div">) {
+function FieldGroup({ className, ...props }: React.ComponentProps<typeof Box>) {
   return (
-    <div
+    <Box
       data-slot="field-group"
       className={cn(
         "group/field-group @container/field-group flex w-full flex-col gap-7 data-[slot=checkbox-group]:gap-3 [&>[data-slot=field-group]]:gap-4",
@@ -80,9 +82,9 @@ function Field({
   className,
   orientation = "vertical",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
+}: React.ComponentProps<typeof Box> & VariantProps<typeof fieldVariants>) {
   return (
-    <div
+    <Box
       role="group"
       data-slot="field"
       data-orientation={orientation}
@@ -92,9 +94,9 @@ function Field({
   );
 }
 
-function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
+function FieldContent({ className, ...props }: React.ComponentProps<typeof Box>) {
   return (
-    <div
+    <Box
       data-slot="field-content"
       className={cn("group/field-content flex flex-1 flex-col gap-1.5 leading-snug", className)}
       {...props}
@@ -102,9 +104,9 @@ function FieldContent({ className, ...props }: React.ComponentProps<"div">) {
   );
 }
 
-function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>) {
+function FieldLabel({ className, ...props }: React.ComponentProps<typeof NativeLabel>) {
   return (
-    <Label
+    <NativeLabel
       data-slot="field-label"
       className={cn(
         "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50",
@@ -117,9 +119,9 @@ function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>)
   );
 }
 
-function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
+function FieldTitle({ className, ...props }: React.ComponentProps<typeof Box>) {
   return (
-    <div
+    <Box
       data-slot="field-label"
       className={cn(
         "flex w-fit items-center gap-2 text-sm leading-snug font-medium group-data-[disabled=true]/field:opacity-50",
@@ -132,7 +134,8 @@ function FieldTitle({ className, ...props }: React.ComponentProps<"div">) {
 
 function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   return (
-    <p
+    <Box
+      component="p"
       data-slot="field-description"
       className={cn(
         "text-sm leading-normal font-normal text-muted-foreground group-has-[[data-orientation=horizontal]]/field:text-balance",
@@ -145,33 +148,13 @@ function FieldDescription({ className, ...props }: React.ComponentProps<"p">) {
   );
 }
 
-function FieldSeparator({
-  children,
-  className,
-  ...props
-}: React.ComponentProps<"div"> & {
-  children?: React.ReactNode;
-}) {
+function FieldSeparator({ className, ...props }: React.ComponentProps<typeof Divider>) {
   return (
-    <div
+    <Divider
       data-slot="field-separator"
-      data-content={!!children}
-      className={cn(
-        "relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2",
-        className
-      )}
+      className={cn("text-sm text-muted-foreground", className)}
       {...props}
-    >
-      <Separator className="absolute inset-0 top-1/2" />
-      {children && (
-        <span
-          className="relative mx-auto block w-fit bg-background px-2 text-muted-foreground"
-          data-slot="field-separator-content"
-        >
-          {children}
-        </span>
-      )}
-    </div>
+    />
   );
 }
 
@@ -180,44 +163,35 @@ function FieldError({
   children,
   errors,
   ...props
-}: React.ComponentProps<"div"> & {
-  errors?: Array<{ message?: string } | undefined>;
+}: React.ComponentProps<typeof Box> & {
+  errors?: readonly ({ message?: string } | undefined)[];
 }) {
-  const content = useMemo(() => {
-    if (children) {
-      return children;
-    }
+  const messages = [
+    ...new Set(errors?.flatMap((error) => (error?.message ? [error.message] : [])))
+  ];
 
-    if (!errors?.length) {
-      return null;
-    }
-
-    const uniqueErrors = [...new Map(errors.map((error) => [error?.message, error])).values()];
-
-    if (uniqueErrors?.length == 1) {
-      return uniqueErrors[0]?.message;
-    }
-
-    return (
-      <ul className="ml-4 flex list-disc flex-col gap-1">
-        {uniqueErrors.map((error, index) => error?.message && <li key={index}>{error.message}</li>)}
-      </ul>
-    );
-  }, [children, errors]);
-
-  if (!content) {
+  if (children == null && messages.length === 0) {
     return null;
   }
 
   return (
-    <div
+    <Box
       role="alert"
       data-slot="field-error"
       className={cn("text-sm font-normal text-destructive", className)}
       {...props}
     >
-      {content}
-    </div>
+      {children ??
+        (messages.length === 1 ? (
+          messages[0]
+        ) : (
+          <ul className="ml-4 flex list-disc flex-col gap-1">
+            {messages.map((message) => (
+              <li key={message}>{message}</li>
+            ))}
+          </ul>
+        ))}
+    </Box>
   );
 }
 

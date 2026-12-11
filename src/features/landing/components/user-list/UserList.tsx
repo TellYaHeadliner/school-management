@@ -13,7 +13,15 @@ import {
 } from "@tanstack/react-table";
 import { ArrowUpDown } from "lucide-react";
 
-import { Input, Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/ui";
+import {
+  NativeInput as Input,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow
+} from "@/ui";
 
 type ShowcaseUser = {
   id: number;
@@ -94,31 +102,32 @@ export function UserList() {
     <section className="col-span-3 lg:col-span-2">
       <div className="flex items-center py-4">
         <Input
+          aria-label="Search users"
           placeholder="Search users..."
           value={globalFilter}
           onChange={(e) => setGlobalFilter(e.target.value)}
           className="max-w-56"
         />
       </div>
-      <div className="overflow-hidden rounded-md border">
-        <Table>
-          <TableHeader className="bg-muted">
+      <TableContainer className="rounded-md border">
+        <Table size="small">
+          <TableHead className="bg-muted">
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => (
-                  <TableHead key={header.id}>
+                  <TableCell key={header.id}>
                     {header.isPlaceholder
                       ? null
                       : flexRender(header.column.columnDef.header, header.getContext())}
-                  </TableHead>
+                  </TableCell>
                 ))}
               </TableRow>
             ))}
-          </TableHeader>
+          </TableHead>
           <TableBody>
             {table.getRowModel().rows?.length ? (
               table.getRowModel().rows.map((row) => (
-                <TableRow key={row.id}>
+                <TableRow key={row.id} hover>
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
@@ -135,7 +144,7 @@ export function UserList() {
             )}
           </TableBody>
         </Table>
-      </div>
+      </TableContainer>
     </section>
   );
 }

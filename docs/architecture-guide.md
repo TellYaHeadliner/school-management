@@ -2,13 +2,13 @@
 
 ## Technical Stack (SSOT)
 
-| Layer            | Technology           | Authority (Rule Ref)  |
-| :--------------- | :------------------- | :-------------------- |
-| **Server State** | TanStack Query       | `tanstack-query.md`   |
-| **Client State** | Zustand              | `state-management.md` |
-| **Validation**   | Zod                  | `typescript.md`       |
-| **UI / Styling** | shadcn/ui + Tailwind | `ui-components.md`    |
-| **API Client**   | Axios (Centralized)  | `api.md`              |
+| Layer            | Technology             | Authority (Rule Ref)  |
+| :--------------- | :--------------------- | :-------------------- |
+| **Server State** | TanStack Query         | `tanstack-query.md`   |
+| **Client State** | Zustand                | `state-management.md` |
+| **Validation**   | Zod                    | `typescript.md`       |
+| **UI / Styling** | Material UI + Tailwind | `ui-components.md`    |
+| **API Client**   | Axios (Centralized)    | `api.md`              |
 
 ## Framework Isolation Boundary
 

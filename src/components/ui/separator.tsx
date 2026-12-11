@@ -1,29 +1,29 @@
 "use client";
 
-import * as React from "react";
-
-import * as SeparatorPrimitive from "@radix-ui/react-separator";
+import Divider, { type DividerProps } from "@mui/material/Divider";
 
 import { cn } from "@/lib/utils";
+
+type SeparatorProps = DividerProps<"div"> & { decorative?: boolean };
 
 function Separator({
   className,
   orientation = "horizontal",
   decorative = true,
   ...props
-}: React.ComponentProps<typeof SeparatorPrimitive.Root>) {
+}: SeparatorProps): React.JSX.Element {
   return (
-    <SeparatorPrimitive.Root
+    <Divider
+      component="div"
       data-slot="separator"
-      decorative={decorative}
+      role={decorative ? "none" : "separator"}
+      aria-orientation={decorative ? undefined : orientation}
       orientation={orientation}
-      className={cn(
-        "shrink-0 bg-border data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px",
-        className
-      )}
+      data-orientation={orientation}
+      className={cn("shrink-0", className)}
       {...props}
     />
   );
 }
 
-export { Separator };
+export { Divider, type DividerProps, Separator, type SeparatorProps };

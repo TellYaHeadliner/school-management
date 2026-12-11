@@ -1,9 +1,7 @@
-import Link from "next/link";
-
 import { Github } from "lucide-react";
 import { Balancer } from "react-wrap-balancer";
 
-import { Button } from "@/ui";
+import { AppButton as Button } from "@/ui";
 
 type HeroProps = {
   title: React.ReactNode;
@@ -26,11 +24,9 @@ export function Hero({ title, description, githubUrl, githubLabel }: HeroProps) 
         <p className="max-w-3xl px-3 text-center text-base">{description}</p>
       </Balancer>
 
-      <Button asChild>
-        <Link href={githubUrl} target="_blank" rel="noopener noreferrer">
-          <Github className="h-4 w-4" aria-hidden="true" />
-          {githubLabel}
-        </Link>
+      <Button href={githubUrl} target="_blank" rel="noopener noreferrer">
+        <Github className="h-4 w-4" aria-hidden="true" />
+        {githubLabel}
       </Button>
     </div>
   );

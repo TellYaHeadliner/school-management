@@ -16,11 +16,10 @@ A production-ready **Next.js 16** boilerplate designed for scalability, performa
 - [Next.js 16](https://nextjs.org/) and [React 19](https://react.dev/) with App Router and concurrent rendering
 - [TypeScript 5](https://www.typescriptlang.org/) for full type safety
 - [Tailwind CSS v4](https://tailwindcss.com/) for scalable and fast styling
-- [shadcn/ui](https://ui.shadcn.com/) components for fully accessible, customizable, and owned UI primitives
+- [Material UI](https://mui.com/material-ui/) components and light/dark color schemes
 - [TanStack Query 5](https://tanstack.com/query/latest) for data fetching and caching
 - [Zustand](https://zustand-demo.pmnd.rs) for lightweight global state management
 - [Zod](https://zod.dev/) + [@t3-oss/env-nextjs](https://env.t3.gg) for runtime validation
-- [Next Themes](https://github.com/pacocoursey/next-themes) for dynamic light/dark modes
 - [Lucide](https://lucide.dev) icons and [Sonner](https://sonner.emilkowal.ski) for notifications
 - [Google Analytics](https://analytics.google.com/) integration
 - [ESLint 9](https://eslint.org/), [Prettier 3](https://prettier.io/), [Husky](https://github.com/typicode/husky), [lint-staged](https://github.com/okonet/lint-staged), and [Knip](https://knip.dev) for code quality

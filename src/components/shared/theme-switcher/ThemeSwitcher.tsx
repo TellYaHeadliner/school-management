@@ -3,16 +3,17 @@
 import { useCallback } from "react";
 
 import { MoonIcon, SunIcon } from "lucide-react";
-import { useTheme } from "next-themes";
+import { useColorScheme } from "@mui/material/styles";
 
-import { Button } from "@/ui";
+import { AppButton as Button } from "@/ui";
 
-export const ThemeSwitcher = () => {
-  const { setTheme, theme } = useTheme();
+export const ThemeSwitcher = (): React.JSX.Element => {
+  const { mode, systemMode, setMode } = useColorScheme();
+  const resolvedMode = mode === "system" ? systemMode : mode;
 
   const toggleTheme = useCallback(() => {
-    setTheme(theme === "dark" ? "light" : "dark");
-  }, [setTheme, theme]);
+    setMode(resolvedMode === "dark" ? "light" : "dark");
+  }, [resolvedMode, setMode]);
 
   return (
     <div className="flex flex-wrap items-center justify-center gap-2 md:flex-row">

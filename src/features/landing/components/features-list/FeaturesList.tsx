@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, CardDescription, CardHeader, CardTitle } from "@/ui";
+import { Card, CardHeader } from "@/ui";
 import { getFeaturesData } from "@/features/landing/helpers/features-data";
 
 export function FeaturesList() {
@@ -16,11 +16,8 @@ export function FeaturesList() {
       </div>
       <div className="mx-auto grid max-w-5xl grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
         {data.map(({ title, desc }) => (
-          <Card key={title}>
-            <CardHeader>
-              <CardTitle>{title}</CardTitle>
-              <CardDescription>{desc}</CardDescription>
-            </CardHeader>
+          <Card variant="outlined" key={title}>
+            <CardHeader title={title} subheader={desc} slotProps={{ title: { component: "h2" } }} />
           </Card>
         ))}
       </div>

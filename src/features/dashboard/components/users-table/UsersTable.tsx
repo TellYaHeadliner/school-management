@@ -7,17 +7,15 @@ import { ArrowDownAZ, ArrowUpAZ, Plus } from "lucide-react";
 import { type UsersListParams } from "@/schemas/user.schema";
 
 import {
-  Button,
+  AppButton as Button,
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
   Table,
   TableBody,
   TableCell,
+  TableContainer,
   TableHead,
-  TableHeader,
   TableRow
 } from "@/ui";
 import { CreateUserForm } from "@/features/dashboard/components/create-user-form";
@@ -77,25 +75,26 @@ export function UsersTable() {
         />
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Users Directory</CardTitle>
-          <CardDescription>
-            {pagination
+      <Card variant="outlined">
+        <CardHeader
+          title="Users Directory"
+          subheader={
+            pagination
               ? `${pagination.totalRecords} records, ${pagination.totalPages} pages`
-              : "Loading user data."}
-          </CardDescription>
-        </CardHeader>
+              : "Loading user data."
+          }
+          slotProps={{ title: { component: "h2" } }}
+        />
         <CardContent className="space-y-4">
-          <div className="overflow-hidden rounded-lg border">
-            <Table>
-              <TableHeader className="bg-muted/60">
+          <TableContainer className="rounded-lg border">
+            <Table size="small">
+              <TableHead className="bg-muted/60">
                 <TableRow>
-                  <TableHead>Username</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Created At</TableHead>
+                  <TableCell>Username</TableCell>
+                  <TableCell>Email</TableCell>
+                  <TableCell>Created At</TableCell>
                 </TableRow>
-              </TableHeader>
+              </TableHead>
               <TableBody>
                 {isPending && (
                   <TableRow>
@@ -114,7 +113,7 @@ export function UsersTable() {
                 {!isPending &&
                   !isError &&
                   data?.data.map((user) => (
-                    <TableRow key={user.id}>
+                    <TableRow key={user.id} hover>
                       <TableCell className="font-medium">{user.username}</TableCell>
                       <TableCell>{user.email}</TableCell>
                       <TableCell>{new Date(user.createdAt).toLocaleDateString()}</TableCell>
@@ -129,7 +128,7 @@ export function UsersTable() {
                 )}
               </TableBody>
             </Table>
-          </div>
+          </TableContainer>
 
           <div className="flex flex-col gap-3 text-sm md:flex-row md:items-center md:justify-between">
             <div className="text-muted-foreground">

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Script from "next/script";
 
-import { useTheme } from "next-themes";
+import { useColorScheme } from "@mui/material/styles";
 import { toast } from "sonner";
 
 import { env } from "@/env";
@@ -19,7 +19,8 @@ type GoogleSignInButtonProps = {
 
 export function GoogleSignInButton({ disabled, onCredential }: GoogleSignInButtonProps) {
   const clientId = env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
-  const { resolvedTheme } = useTheme();
+  const { mode, systemMode } = useColorScheme();
+  const resolvedTheme = mode === "system" ? systemMode : mode;
   const buttonRef = useRef<HTMLDivElement>(null);
   const callbackRef = useRef(onCredential);
   const callbackInFlightRef = useRef(false);

@@ -17,8 +17,8 @@ export function getFeaturesData(): { title: string; desc: string }[] {
       desc: "Type-safe schemas, accessible inputs, and high-performance forms."
     },
     {
-      title: "Tailwind CSS & shadcn/ui",
-      desc: "Accessible, composable UI primitives built with Tailwind CSS and shadcn/ui for rapid development and consistent design."
+      title: "Tailwind CSS & Material UI",
+      desc: "Material UI components and Tailwind CSS utilities for consistent styling and responsive layouts."
     }
   ];
 }

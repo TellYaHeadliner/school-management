@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/ui";
+import { Card, CardContent, CardHeader } from "@/ui";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 
 export function MeOverview() {
@@ -14,13 +14,12 @@ export function MeOverview() {
 
   if (isError) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle>Me</CardTitle>
-          <CardDescription>
-            {error instanceof Error ? error.message : "An error occurred."}
-          </CardDescription>
-        </CardHeader>
+      <Card variant="outlined">
+        <CardHeader
+          title="Me"
+          subheader={error instanceof Error ? error.message : "An error occurred."}
+          slotProps={{ title: { component: "h2" } }}
+        />
       </Card>
     );
   }
@@ -36,9 +35,13 @@ export function MeOverview() {
         <p className="text-sm text-muted-foreground">Active user session information.</p>
       </div>
 
-      <Card className="overflow-hidden">
-        <CardHeader className="border-b bg-muted/40">
-          <div className="flex flex-col gap-4 md:flex-row md:items-center">
+      <Card variant="outlined" className="overflow-hidden">
+        <CardHeader
+          className="border-b bg-muted/40"
+          title={user.username}
+          subheader={user.email}
+          slotProps={{ title: { component: "h2", className: "text-2xl font-semibold" } }}
+          avatar={
             <div className="relative size-20 rounded-full border">
               <Image
                 src={user.image}
@@ -48,12 +51,8 @@ export function MeOverview() {
                 unoptimized
               />
             </div>
-            <div className="space-y-1">
-              <CardTitle className="text-2xl">{user.username}</CardTitle>
-              <CardDescription>{user.email}</CardDescription>
-            </div>
-          </div>
-        </CardHeader>
+          }
+        />
         <CardContent className="grid gap-4 py-6 md:grid-cols-2">
           <div className="space-y-1">
             <div className="text-sm font-medium text-muted-foreground">User ID</div>

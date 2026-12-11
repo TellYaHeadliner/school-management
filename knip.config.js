@@ -18,7 +18,7 @@ const config = {
     "coverage",
     "src/components/ui/**"
   ],
-  ignoreDependencies: ["@svgr/webpack", "eslint-plugin-jsx-a11y", "tailwindcss", "tw-animate-css"],
+  ignoreDependencies: ["@svgr/webpack", "eslint-plugin-jsx-a11y", "tailwindcss"],
   ignoreBinaries: ["open"],
   rules: {
     dependencies: "error",

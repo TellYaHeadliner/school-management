@@ -14,7 +14,7 @@ import { AppError } from "@/lib/app-error";
 
 import { useAuthStore } from "@/stores/auth.store";
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, Separator } from "@/ui";
+import { Card, CardContent, CardHeader, Separator } from "@/ui";
 import { GoogleSignInButton } from "@/features/auth/components/google-sign-in-button";
 import { PasswordSignInForm } from "@/features/auth/components/sign-in-form/PasswordSignInForm";
 import { useGoogleSignIn } from "@/features/auth/hooks/use-google-sign-in";
@@ -79,11 +79,12 @@ export function SignInForm() {
   });
 
   return (
-    <Card className="w-full max-w-[400px] border-border/80 shadow-sm">
-      <CardHeader className="space-y-2">
-        <CardTitle className="text-2xl">Sign In</CardTitle>
-        <CardDescription>Sign in to access the dashboard.</CardDescription>
-      </CardHeader>
+    <Card variant="outlined" className="w-full max-w-[400px] border-border/80 shadow-sm">
+      <CardHeader
+        title="Sign In"
+        subheader="Sign in to access the dashboard."
+        slotProps={{ title: { component: "h2", className: "text-2xl font-semibold" } }}
+      />
       <CardContent className="space-y-5">
         {hasGoogleClient && (
           <>

@@ -6,14 +6,14 @@ import { LoaderCircle } from "lucide-react";
 import type { UseFormReturn } from "react-hook-form";
 
 import {
-  Button,
+  AppButton as Button,
   Form,
-  FormControl,
+  FormInputControl as FormControl,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
-  Input
+  NativeInput as Input
 } from "@/ui";
 import { type SignInValues } from "@/features/auth/schemas/auth.schema";
 

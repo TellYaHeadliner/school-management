@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { isDashboardRole } from "@/constants/user-role.constants";
@@ -9,7 +8,7 @@ import { routes } from "@/config/routes";
 
 import { useAuthStore } from "@/stores/auth.store";
 
-import { Button } from "@/ui";
+import { AppButton as Button } from "@/ui";
 import { useCurrentUser } from "@/features/auth/hooks/use-current-user";
 import { DashboardHeader } from "@/features/dashboard/components/dashboard-header/DashboardHeader";
 import { DashboardSidebar } from "@/features/dashboard/components/dashboard-sidebar/DashboardSidebar";
@@ -59,11 +58,7 @@ export function DashboardShell({
               Your session has ended. Sign in again to access the dashboard.
             </p>
           </div>
-          <Button asChild>
-            <Link href={routes.signIn} aria-label="Sign in">
-              Sign in
-            </Link>
-          </Button>
+          <Button href={routes.signIn}>Sign in</Button>
         </section>
       </main>
     );
